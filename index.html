@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+        .chat-container { width: 100%; max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .messages { height: 400px; overflow-y: auto; margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; border-radius: 5px; }
+        .message { margin: 10px 0; }
+        .message.user { text-align: right; }
+        .input-container { display: flex; }
+        .input-container input { flex: 1; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .input-container button { padding: 10px 15px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .input-container button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h1>Chat with AI Assistant</h1>
+        <div class="messages" id="messages"></div>
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button id="sendButton">Send</button>
+        </div>
+    </div>
+    <script>
+        const messagesDiv = document.getElementById('messages');
+        const userInput = document.getElementById('userInput');
+        const sendButton = document.getElementById('sendButton');
+
+        sendButton.onclick = function() {
+            const userMessage = userInput.value;
+            if (userMessage.trim() === '') return;
+
+            appendMessage(userMessage, 'user');
+            userInput.value = '';
+
+            // Simulate AI response after 1 second
+            setTimeout(() => {
+                const aiResponse = getAIResponse(userMessage);
+                appendMessage(aiResponse, 'ai');
+            }, 1000);
+        };
+
+        function appendMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function getAIResponse(userMessage) {
+            // Basic AI response logic for demonstration
+            return `You said: ${userMessage}`;
+        }
+    </script>
+</body>
+</html>
